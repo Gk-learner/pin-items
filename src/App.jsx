@@ -13,17 +13,29 @@ export default function PinItems() {
     { id: 8, text: "Review pull requests", pinned: false },
   ]);
 
+const handleClick = (id) => {
+    setItems((prevItems) =>     
+      prevItems.map((item) =>
+    item.id === id ? {...item, pinned: !item.pinned} : item) 
+    )
+  }
 
+  const sortedItems = [
+    ...items.filter((item) => item.pinned),
+    ...items.filter((item) => !item.pinned)
+  ]
   return (
     <div className="container" data-testid="app-container">
       <h3 data-testid="main-title">Pin Items To Top</h3>
       <ul data-testid="item-list">
-        {items.map((item) => (
+        {sortedItems.map((item) => (
           <li key={item.id} className={item.pinned ? "pinned" : ""}>
             <label>
               <input
                 type="checkbox"
                 data-testid={`pin-checkbox-${item.id}`}
+                checked={item.pinned}
+                onChange={() => handleClick(item.id)}
               />
               {item.text}
             </label>
